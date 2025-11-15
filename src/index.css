@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom animations and utilities */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Focus improvements */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2;
+}
+
+/* Card hover effects */
+.card-hover {
+  @apply transition-all duration-200 hover:shadow-md hover:-translate-y-1;
+}
+
+/* Text truncation */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Gradient backgrounds */
+.bg-gradient-green {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.bg-gradient-red {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.bg-gradient-blue {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+/* Loading states */
+.loading-pulse {
+  @apply animate-pulse bg-gray-200;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  backdrop-filter: blur(4px);
+}
+
+/* Mobile-first utilities */
+.mobile-container {
+  @apply px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto;
+}
+
+.mobile-card {
+  @apply bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden;
+}
+
+.mobile-button {
+  @apply min-h-[44px] min-w-[44px] flex items-center justify-center;
+}
+
+.mobile-touch-target {
+  @apply p-2 sm:p-3;
+}
+
+/* Mobile navigation */
+.mobile-menu-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-50 z-50;
+}
+
+.mobile-menu-drawer {
+  @apply fixed top-0 left-0 bottom-0 w-80 max-w-[80vw] bg-white shadow-xl z-50 transform transition-transform duration-300;
+}
+
+.mobile-menu-drawer.closed {
+  @apply -translate-x-full;
+}
+
+/* Responsive text */
+.mobile-text-sm {
+  @apply text-sm sm:text-base;
+}
+
+.mobile-text-base {
+  @apply text-base sm:text-lg;
+}
+
+.mobile-text-lg {
+  @apply text-lg sm:text-xl;
+}
+
+.mobile-text-xl {
+  @apply text-xl sm:text-2xl;
+}
+
+/* Mobile spacing */
+.mobile-section {
+  @apply py-6 sm:py-8;
+}
+
+.mobile-card-padding {
+  @apply p-4 sm:p-6;
+}
+
+/* Mobile grid */
+.mobile-grid {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.mobile-grid-2 {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+}
+
+/* Mobile forms */
+.mobile-form-input {
+  @apply w-full px-3 py-3 text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500;
+}
+
+.mobile-form-label {
+  @apply block text-sm font-medium text-gray-700 mb-2;
+}
+
+/* Mobile modal */
+.mobile-modal {
+  @apply fixed inset-0 z-50 overflow-y-auto;
+}
+
+.mobile-modal-content {
+  @apply flex min-h-full items-end justify-center p-0 text-center sm:items-center sm:p-4;
+}
+
+.mobile-modal-panel {
+  @apply relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg;
+}
+
+/* Mobile safe areas */
+.mobile-safe-area {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Mobile hover states */
+.mobile-hover {
+  @apply hover:bg-gray-50 active:bg-gray-100 transition-colors duration-150;
+}
+
+/* Mobile focus states */
+.mobile-focus {
+  @apply focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2;
+}
+
+/* Mobile skeleton loaders */
+.mobile-skeleton {
+  @apply animate-pulse bg-gray-200 rounded;
+}
+
+/* Mobile badge */
+.mobile-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+/* Mobile button variants */
+.mobile-btn-primary {
+  @apply bg-green-600 hover:bg-green-700 text-white font-medium py-2.5 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200 mobile-button;
+}
+
+.mobile-btn-secondary {
+  @apply bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2.5 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors duration-200 mobile-button;
+}
+
+.mobile-btn-ghost {
+  @apply hover:bg-gray-100 text-gray-600 font-medium py-2.5 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors duration-200 mobile-button;
+}
